@@ -1,0 +1,12 @@
+{
+  "method": "react",
+  "generator": "openai",
+  "k": 5,
+  "n": 200,
+  "em": 0.37,
+  "f1": 0.5142479530918982,
+  "llm_calls": 4.705,
+  "retrievals": 3.06,
+  "n_passages": 10.32,
+  "seconds": 6.431651521921157
+}

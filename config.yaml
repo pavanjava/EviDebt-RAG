@@ -59,3 +59,4 @@ evidebt_rag:
   c_decomp: 1.0
   c_counter: 1.0
   verifier_pairs_per_class: 1200
+  ctx_tau: 0.7   # evidence-selected final context; chosen on a 100-question dev set

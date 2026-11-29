@@ -1,0 +1,9 @@
+/Users/pavanmantha/Pavans/Phd/research_codebase/EviDebt-RAG/code_base/common/qdrant_index.py:10: UserWarning: Api key is used with an insecure connection.
+  self.client = QdrantClient(
+pooled corpus: 66581 paragraphs, D_common: 200 questions
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5042.21it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 6223.26it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5322.03it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 4921.17it/s]
+openai k=5:   0%|          | 0/200 [00:00<?, ?it/s]openai k=5:   0%|          | 1/200 [02:00<6:38:10, 120.05s/it]openai k=5:   1%|          | 2/200 [04:05<6:45:55, 123.01s/it]openai k=5:   2%|▏         | 3/200 [07:20<8:32:40, 156.14s/it]openai k=5:   2%|▏         | 4/200 [08:35<6:45:46, 124.22s/it]openai k=5:   2%|▎         | 5/200 [09:56<5:53:02, 108.63s/it]openai k=5:   3%|▎         | 6/200 [13:30<7:46:52, 144.40s/it]openai k=5:   4%|▎         | 7/200 [22:12<14:20:55, 267.65s/it]openai k=5:   4%|▍         | 8/200 [24:50<12:25:13, 232.88s/it]openai k=5:   4%|▍         | 9/200 [25:30<9:09:36, 172.65s/it] /Users/pavanmantha/.local/share/uv/python/cpython-3.13.3-macos-aarch64-none/lib/python3.13/multiprocessing/resource_tracker.py:301: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-74893-ap6xq7m_'}
+  warnings.warn(

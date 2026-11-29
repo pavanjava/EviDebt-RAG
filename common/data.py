@@ -1,12 +1,17 @@
+import os
 import random
 
 from datasets import load_dataset
 
 
 def load_pooled_corpus_and_questions(seed: int, d_common_size: int):
-    """Load HotpotQA dev-distractor split: dedup paragraphs into a pooled corpus,
-    sample D_common questions with a fixed seed."""
-    ds = load_dataset("hotpotqa/hotpot_qa", "distractor", split="validation")
+    """Load the dev split (HotpotQA distractor by default, or 2WikiMultihopQA when
+    EVIDEBT_DATASET=2wiki): dedup paragraphs into a pooled corpus, sample D_common
+    questions with a fixed seed."""
+    if os.environ.get("EVIDEBT_DATASET", "hotpotqa") == "2wiki":
+        ds, join = load_dataset("framolfese/2WikiMultihopQA", split="validation"), " "
+    else:
+        ds, join = load_dataset("hotpotqa/hotpot_qa", "distractor", split="validation"), ""
 
     corpus = {}  # title -> paragraph text
     for ex in ds:
@@ -14,7 +19,7 @@ def load_pooled_corpus_and_questions(seed: int, d_common_size: int):
         sentences = ex["context"]["sentences"]
         for title, sents in zip(titles, sentences):
             if title not in corpus:
-                corpus[title] = "".join(sents)
+                corpus[title] = join.join(s.strip() if join else s for s in sents)
 
     rng = random.Random(seed)
     indices = list(range(len(ds)))

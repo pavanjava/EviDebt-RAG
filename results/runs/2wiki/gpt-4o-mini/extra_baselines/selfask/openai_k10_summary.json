@@ -1,0 +1,12 @@
+{
+  "method": "selfask",
+  "generator": "openai",
+  "k": 10,
+  "n": 200,
+  "em": 0.425,
+  "f1": 0.5238167526917527,
+  "llm_calls": 6.58,
+  "retrievals": 2.38,
+  "n_passages": 21.08,
+  "seconds": 6.910611259937286
+}
