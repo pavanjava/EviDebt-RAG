@@ -14,7 +14,21 @@ def ollama_generate(prompt: str, model: str, url: str) -> str:
     return resp.json()["response"].strip()
 
 
+def anthropic_generate(prompt: str, model: str) -> str:
+    import anthropic
+
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    resp = client.messages.create(
+        model=model, max_tokens=1024, thinking={"type": "disabled"},
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return "".join(b.text for b in resp.content if b.type == "text").strip()
+
+
 def openai_generate(prompt: str, model: str) -> str:
+    # "openai" is the generic API generator in every runner; claude-* models route to Anthropic
+    if model.startswith("claude"):
+        return anthropic_generate(prompt, model)
     client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     resp = client.chat.completions.create(
         model=model, messages=[{"role": "user", "content": prompt}]

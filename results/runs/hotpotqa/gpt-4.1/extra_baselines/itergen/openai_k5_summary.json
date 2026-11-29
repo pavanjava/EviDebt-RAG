@@ -1,0 +1,12 @@
+{
+  "method": "itergen",
+  "generator": "openai",
+  "k": 5,
+  "n": 200,
+  "em": 0.625,
+  "f1": 0.7717608750210917,
+  "llm_calls": 2.0,
+  "retrievals": 2.0,
+  "n_passages": 6.715,
+  "seconds": 2.1305056619644165
+}

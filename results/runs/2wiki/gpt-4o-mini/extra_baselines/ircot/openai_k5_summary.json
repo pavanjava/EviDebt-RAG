@@ -1,0 +1,12 @@
+{
+  "method": "ircot",
+  "generator": "openai",
+  "k": 5,
+  "n": 200,
+  "em": 0.4,
+  "f1": 0.4990791708291708,
+  "llm_calls": 3.35,
+  "retrievals": 2.385,
+  "n_passages": 8.81,
+  "seconds": 5.634194494485855
+}

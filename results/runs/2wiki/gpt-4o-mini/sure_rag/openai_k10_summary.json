@@ -1,0 +1,10 @@
+{
+  "generator": "openai",
+  "k0": 10,
+  "n": 200,
+  "coverage": 0.82,
+  "em_overall": 0.36,
+  "f1_overall": 0.4300106347900466,
+  "em_answered": 0.43902439024390244,
+  "f1_answered": 0.5244032131585934
+}

@@ -28,23 +28,29 @@ def generate(gen_name: str, config: dict, prompt: str) -> str:
     return ollama_generate(prompt, cfg["model"], cfg["url"])
 
 
-def build_final_prompt(question: str, obligations: list[dict], cfg: dict) -> tuple[str, list[str]]:
-    resolved = [
-        o
-        for o in obligations
-        if o.get("active", True) and is_resolved(o, cfg["theta_s"], cfg["theta_r"], cfg["theta_u"])
-    ]
-    # fall back to everything gathered so far (like Vanilla RAG) rather than answering
-    # from nothing when the controller didn't fully resolve any obligation
-    source = resolved if resolved else [o for o in obligations if o.get("active", True)]
-
-    passages = []
-    seen = set()
-    for o in source:
-        for p in o["passages"]:
-            if p["title"] not in seen:
-                seen.add(p["title"])
-                passages.append(p)
+def build_final_prompt(question: str, obligations: list[dict], cfg: dict, verifier=None) -> tuple[str, list[str]]:
+    active = [o for o in obligations if o.get("active", True)]
+    if cfg.get("ctx_tau") is not None and verifier is not None:
+        # evidence-selected context: keep passages the verifier judges supportive (p_sup >= ctx_tau)
+        # of at least one obligation, best first; threshold chosen on a dev set disjoint from D_common
+        best = {}
+        for o in active:
+            for p, pr in zip(o["passages"], verifier.predict(question, o["statement"], o["passages"])):
+                if p["title"] not in best or pr[0] > best[p["title"]][0]:
+                    best[p["title"]] = (pr[0], p)
+        ranked = sorted(best.values(), key=lambda x: -x[0])
+        passages = [p for s, p in ranked if s >= cfg["ctx_tau"]] or [p for _, p in ranked[:3]]
+    else:
+        resolved = [o for o in active if is_resolved(o, cfg["theta_s"], cfg["theta_r"], cfg["theta_u"])]
+        # fall back to everything gathered so far (like Vanilla RAG) rather than answering
+        # from nothing when the controller didn't fully resolve any obligation
+        source = resolved if resolved else active
+        passages, seen = [], set()
+        for o in source:
+            for p in o["passages"]:
+                if p["title"] not in seen:
+                    seen.add(p["title"])
+                    passages.append(p)
 
     context = "\n".join(f"[{i+1}] {p['text']}" for i, p in enumerate(passages))
     prompt = (
@@ -81,7 +87,7 @@ def run(config: dict, n_questions: int, generators: list[str], k_values: list[in
                 )
 
                 abstained = outcome != "stop"
-                prompt, cited = build_final_prompt(q["question"], obligations, cfg)
+                prompt, cited = build_final_prompt(q["question"], obligations, cfg, verifier)
                 answer = generate(gen_name, config, prompt)
                 em = exact_match(answer, q["answer"])
                 f1 = f1_score(answer, q["answer"])

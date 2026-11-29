@@ -1,0 +1,14 @@
+{
+  "generator": "openai",
+  "k": 5,
+  "n": 200,
+  "coverage": 1.0,
+  "stop_rate": 0.605,
+  "em_overall": 0.365,
+  "f1_overall": 0.5091010942378947,
+  "em_answered": 0.4214876033057851,
+  "f1_answered": 0.592542335229648,
+  "avg_steps": 7.09,
+  "avg_retrieve": 3.38,
+  "avg_verify": 0.245
+}
